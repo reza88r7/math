@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معادله درجه دو</title>
+    <style>
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+
+        .header-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(220, 20, 60, 0.2);
+            padding: 25px;
+            width: 360px;
+            border: 2px solid #ff4d4d;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .equation-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            color: #555;
+            flex-wrap: wrap;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1.1rem;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #ff4d4d;
+        }
+
+        .operator {
+            font-weight: bold;
+            color: #ff4d4d;
+            font-size: 1.3rem;
+        }
+
+        .variable {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.3rem;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .btn-calc {
+            background-color: #ff4d4d;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-calc:hover {
+            background-color: #e60000;
+        }
+
+        .btn-back {
+            background-color: #333;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover {
+            background-color: #000;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff0f0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            color: #333;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.6;
+            text-align: left;
+            word-wrap: break-word;
+        }
+
+        .result-title {
+            font-weight: bold;
+            color: #ff4d4d;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        
+        .hint {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 5px;
+            text-align: center;
+        }
+        
+        .formula-box {
+            background-color: #f9f9f9;
+            border: 1px dashed #ccc;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .formula-box strong {
+            color: #ff4d4d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-text">Calculator</div>
+
+<div class="container">
+    <h3 style="margin-top: 0; color: #333;">حل معادله درجه دو</h3>
+    
+    <div class="formula-box">
+        <strong>روش حل:</strong> با استفاده از دلتا (Δ)<br>
+        فرمول: <span style="font-family: monospace; direction: ltr;">ax² + bx + c = 0</span>
+    </div>
+
+    <div class="input-group">
+        <div class="equation-row">
+            <input type="text" id="equationInput" placeholder="مثال: 2x^2 + 5x + 3" style="direction: ltr; text-align: left;">
+        </div>
+        <div class="equation-row">
+            <input type="number" id="valA" placeholder="a (ضریب x²)">
+        </div>
+        <div class="equation-row">
+            <input type="number" id="valB" placeholder="b (ضریب x)">
+        </div>
+        <div class="equation-row">
+            <input type="number" id="valC" placeholder="c (عدد ثابت)">
+        </div>
+    </div>
+
+    <button class="btn-calc" onclick="solveQuadratic()">حل معادله</button>
+    <div class="hint">می‌توانید معادله را به صورت تکست بنویسید یا اعداد را در فرمول وارد کنید.</div>
+
+    <div id="result">
+        <span style="color: #999;">نتیجه محاسبات اینجا نمایش داده می‌شود...</span>
+    </div>
+
+    <button class="btn-back" onclick="window.location.href='index.html'">بازگشت</button>
+</div>
+
+<script>
+    function solveQuadratic() {
+        const input = document.getElementById('equationInput').value.trim();
+        const valA = document.getElementById('valA').value;
+        const valB = document.getElementById('valB').value;
+        const valC = document.getElementById('valC').value;
+        const resultDiv = document.getElementById('result');
+
+        let a = 0;
+        let b = 0;
+        let c = 0;
+        let variable = 'x';
+
+        if (input) {
+            let expression = input.replace(/\s+/g, '');
+            if (expression.includes('y')) {
+                variable = 'y';
+            } else if (!expression.includes('x')) {
+                resultDiv.innerHTML = '<span style="color: red;">لطفاً از متغیر x یا y استفاده کنید.</span>';
+                return;
+            }
+
+            const term2Regex = new RegExp(`([+-]?\\d*\\.?\\d*)\\s*${variable}\\^2`, 'g');
+            const term1Regex = new RegExp(`([+-]?\\d*\\.?\\d*)\\s*${variable}(?!\\^2)`, 'g');
+            const term0Regex = new RegExp(`([+-]?\\d+\\.?\\d*)(?!${variable})`, 'g');
+
+            const matchesA = expression.match(term2Regex);
+            if (matchesA) {
+                for (let match of matchesA) {
+                    let coeffStr = match.replace(new RegExp(`\\s*${variable}\\^2`), '');
+                    if (coeffStr === '' || coeffStr === '+' || coeffStr === '-') {
+                        coeffStr = coeffStr === '-' ? '-1' : '1';
+                    }
+                    let val = parseFloat(coeffStr);
+                    if (!isNaN(val)) {
+                        a += val;
+                    }
+                }
+            }
+
+            const matchesB = expression.match(term1Regex);
+            if (matchesB) {
+                for (let match of matchesB) {
+                    let coeffStr = match.replace(new RegExp(`\\s*${variable}(?!\\^2)`), '');
+                    if (coeffStr === '' || coeffStr === '+' || coeffStr === '-') {
+                        coeffStr = coeffStr === '-' ? '-1' : '1';
+                    }
+                    let val = parseFloat(coeffStr);
+                    if (!isNaN(val)) {
+                        b += val;
+                    }
+                }
+            }
+
+            const matchesC = expression.match(term0Regex);
+            if (matchesC) {
+                for (let match of matchesC) {
+                    let val = parseFloat(match);
+                    if (!isNaN(val)) {
+                        c += val;
+                    }
+                }
+            }
+        }
+
+        if (valA !== '') a = parseFloat(valA);
+        if (valB !== '') b = parseFloat(valB);
+        if (valC !== '') c = parseFloat(valC);
+
+        if (isNaN(a) || isNaN(b) || isNaN(c)) {
+            resultDiv.innerHTML = '<span style="color: red;">لطفاً مقادیر معتبر وارد کنید.</span>';
+            return;
+        }
+
+        if (a === 0) {
+            if (b === 0) {
+                if (c === 0) {
+                    resultDiv.innerHTML = '<div class="result-title">معادله هویت است (همه اعداد جواب هستند).</div>';
+                } else {
+                    resultDiv.innerHTML = '<div class="result-title">معادله تناقض است (جوابی ندارد).</div>';
+                }
+            } else {
+                const x = -c / b;
+                resultDiv.innerHTML = `<div class="result-title">معادله درجه یک است:</div>`;
+                resultDiv.innerHTML += `${variable} = ${x.toFixed(4)}`;
+            }
+            return;
+        }
+
+        const delta = (b * b) - (4 * a * c);
+        let html = '';
+
+        if (delta > 0) {
+            const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+            const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+            html += `<div class="result-title">دو ریشه حقیقی دارد:</div>`;
+            html += `${variable}₁ = ${x1.toFixed(4)}<br>`;
+            html += `${variable}₂ = ${x2.toFixed(4)}`;
+        } else if (delta === 0) {
+            const x = -b / (2 * a);
+            html += `<div class="result-title">یک ریشه تکراری دارد:</div>`;
+            html += `${variable} = ${x.toFixed(4)}`;
+        } else {
+            html += `<div class="result-title">ریشه حقیقی ندارد (دلتا منفی است).</div>`;
+            html += `Δ = ${delta.toFixed(4)}`;
+        }
+
+        resultDiv.innerHTML = html;
+    }
+</script>
+
+</body>
+</html>

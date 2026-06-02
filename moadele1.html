@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترکیب و ترتیب</title>
+    <style>
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(220, 20, 60, 0.2);
+            padding: 25px;
+            width: 360px;
+            border: 2px solid #ff4d4d;
+            text-align: center;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .equation-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            color: #555;
+            flex-wrap: wrap;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1.1rem;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+            direction: ltr;
+        }
+        input:focus {
+            border-color: #ff4d4d;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            background-color: #fff;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+            font-weight: bold;
+            margin: 5px;
+        }
+        .btn-calc {
+            background-color: #ff4d4d;
+            color: white;
+            width: 100%;
+        }
+        .btn-calc:hover {
+            background-color: #e60000;
+        }
+        .btn-back {
+            background-color: #333;
+            color: white;
+            margin-top: 15px;
+        }
+        .btn-back:hover {
+            background-color: #000;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff0f0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            color: #333;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.6;
+            text-align: left;
+            word-wrap: break-word;
+        }
+        .result-title {
+            font-weight: bold;
+            color: #ff4d4d;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        .hint {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 5px;
+            text-align: center;
+        }
+        .formula-box {
+            background-color: #f9f9f9;
+            border: 1px dashed #ccc;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .formula-box strong {
+            color: #ff4d4d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3 style="margin-top: 0; color: #333;">محاسبه ترکیب و ترتیب</h3>
+    
+    <div class="formula-box">
+        <strong>فرمول‌ها:</strong><br>
+        ترکیب: <span style="font-family: monospace; direction: ltr;">C(n, r) = n! / (r! * (n-r)!)</span><br>
+        ترتیب: <span style="font-family: monospace; direction: ltr;">P(n, r) = n! / (n-r)!</span>
+    </div>
+
+    <div class="input-group">
+        <div class="equation-row">
+            <select id="typeSelect" onchange="toggleInputs()">
+                <option value="combination">ترکیب (Combination)</option>
+                <option value="permutation">ترتیب (Permutation)</option>
+            </select>
+        </div>
+        <div class="equation-row">
+            <input type="number" id="nInput" placeholder="تعداد کل (n)" style="direction: ltr; text-align: left;">
+        </div>
+        <div class="equation-row">
+            <input type="number" id="rInput" placeholder="تعداد انتخابی (r)" style="direction: ltr; text-align: left;">
+        </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculate()">محاسبه</button>
+    <div class="hint">مقادیر باید عدد صحیح و مثبت باشند.</div>
+
+    <div id="result">
+        <span style="color: #999;">نتیجه محاسبات اینجا نمایش داده می‌شود...</span>
+    </div>
+
+    <button class="btn-back" onclick="window.location.href='index.html'">بازگشت</button>
+</div>
+
+<script>
+    function factorial(num) {
+        if (num < 0) return -1;
+        if (num === 0 || num === 1) return 1;
+        let result = 1;
+        for (let i = 2; i <= num; i++) result *= i;
+        return result;
+    }
+
+    function toggleInputs() {
+        const type = document.getElementById('typeSelect').value;
+        // Inputs remain the same for both, just the logic changes
+    }
+
+    function calculate() {
+        const n = parseInt(document.getElementById('nInput').value);
+        const r = parseInt(document.getElementById('rInput').value);
+        const type = document.getElementById('typeSelect').value;
+        const resultDiv = document.getElementById('result');
+
+        if (isNaN(n) || isNaN(r)) {
+            resultDiv.innerHTML = '<span style="color: red;">لطفاً اعداد معتبر وارد کنید.</span>';
+            return;
+        }
+
+        if (n < 0 || r < 0) {
+            resultDiv.innerHTML = '<span style="color: red;">اعداد باید مثبت باشند.</span>';
+            return;
+        }
+
+        if (r > n) {
+            resultDiv.innerHTML = '<span style="color: red;">تعداد انتخابی (r) نمی‌تواند بزرگتر از کل (n) باشد.</span>';
+            return;
+        }
+
+        let result = 0;
+        let formula = "";
+
+        if (type === 'combination') {
+            const nFact = factorial(n);
+            const rFact = factorial(r);
+            const nMinusRFact = factorial(n - r);
+            result = nFact / (rFact * nMinusRFact);
+            formula = `C(${n}, ${r}) = ${n}! / (${r}! * (${n}-${r})!)`;
+        } else {
+            const nFact = factorial(n);
+            const nMinusRFact = factorial(n - r);
+            result = nFact / nMinusRFact;
+            formula = `P(${n}, ${r}) = ${n}! / (${n}-${r})!`;
+        }
+
+        resultDiv.innerHTML = `<div class="result-title">نتیجه:</div>`;
+        resultDiv.innerHTML += `${formula} = <strong>${result}</strong>`;
+    }
+</script>
+
+</body>
+</html>
